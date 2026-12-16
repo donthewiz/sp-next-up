@@ -12,7 +12,7 @@ const pkg = JSON.parse(read('package.json'));
 if (manifest.version !== pkg.version) throw new Error('manifest.json and package.json versions differ');
 
 // Modules are concatenated into one script scope: drop imports, drop `export`.
-const ORDER = ['dates', 'bulk-parse', 'bulk-plan', 'bulk-apply', 'bulk-undo', 'bulk-ui'];
+const ORDER = ['util', 'dates', 'bulk-parse', 'bulk-plan', 'bulk-apply', 'bulk-undo', 'bulk-ctl', 'bulk-ui'];
 const strip = (src) =>
   src.replace(/^import [^;]*;\s*$/gm, '').replace(/^export (async function|function|const|let|class)/gm, '$1');
 const script = ORDER.map((n) => `// --- ${n}.js ---\n${strip(read(`src/${n}.js`))}`).join('\n') +
