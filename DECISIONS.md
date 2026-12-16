@@ -20,3 +20,6 @@ Decision: confirmations are an in-page bar with Yes/Cancel. Why: SP iframes are 
 
 ## minSupVersion = 20.0.0
 Decision: `minSupVersion` is "20.0.0". Why: the `updateTask` facts this plugin relies on were checked in SP v20.0.0. Date: 2026-12-16.
+
+## Parser details (2026-12-16)
+Decision: (1) `due`/`deadline` written twice, `move:` written twice, a tag both added and removed, a missing title before `|`, `Project:` with no title are line errors. (2) A `Project:` line must be unindented; `project:` is case-insensitive. (3) A `-`, `*` or `N.` marker only counts at the start of a line (after indent), so `-next action` inside the changes is a tag removal. (4) A past date gets the warning "due 12/10 is in the past", for explicit years too; `today` and `none` never warn. (5) Year-less dates use the year of today with Step Paste's 14-day rule, so `12/30` typed on 2027-01-03 means 2027-12-30. Why: the brief names the format but not these edges; each choice is the safest reading. Date: 2026-12-16.
