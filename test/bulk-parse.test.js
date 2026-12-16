@@ -66,6 +66,12 @@ test('formatDay and localToday', () => {
   assert.equal(formatDay('2026-12-18', TODAY), 'Fri Dec 18');
   assert.equal(formatDay('2027-01-22', TODAY), 'Fri Jan 22');
   assert.equal(formatDay('2028-01-22', TODAY), 'Sat Jan 22 2028');
+  // Found in review: a year-less date that rolled a whole year ahead must not look like this month.
+  assert.equal(parseDateWord('12/1', TODAY).day, '2027-12-01');
+  assert.equal(formatDay('2027-12-01', TODAY), 'Wed Dec 1 2027');
+  assert.equal(formatDay('2026-12-10', TODAY), 'Thu Dec 10');
+  assert.equal(formatDay('2026-06-17', TODAY), 'Wed Jun 17');
+  assert.equal(formatDay('2026-06-16', TODAY), 'Tue Jun 16 2026');
   assert.equal(formatDay(null), 'none');
   assert.equal(localToday(new Date(2026, 11, 5, 23, 59)), '2026-12-05');
 });

@@ -56,12 +56,13 @@ export function parseDateWord(word, today) {
   return { day, past: isBefore(day, today) };
 }
 
-// 'Fri Dec 18'. The year is added only when it is neither this year nor next year.
+// 'Fri Dec 18'. The year is added when the day is more than YEAR_SHOWN_AFTER_DAYS from today (either way),
+// so a year-less date that rolled a whole year ahead (12/1 typed on Dec 16) reads 'Wed Dec 1 2027'.
+const YEAR_SHOWN_AFTER_DAYS = 182;
 export function formatDay(day, today = localToday()) {
   if (!day) return 'none';
   const dt = new Date(dayMs(day));
-  const y = dt.getUTCFullYear();
-  const ty = +today.slice(0, 4);
   const base = `${WEEKDAYS[dt.getUTCDay()]} ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`;
-  return y === ty || y === ty + 1 ? base : `${base} ${y}`;
+  const far = Math.abs(dayMs(day) - dayMs(today)) > YEAR_SHOWN_AFTER_DAYS * DAY_MS;
+  return far ? `${base} ${dt.getUTCFullYear()}` : base;
 }

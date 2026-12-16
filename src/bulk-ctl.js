@@ -7,7 +7,7 @@ import { plural } from './util.js';
 export const DEBOUNCE_MS = 250;
 
 export function createBulkController({ api, today, schedule, confirm }) {
-  const state = { text: '', plan: { items: [], skipped: [] }, shownKey: '', summary: '', notice: '', noticeWarn: false, busy: false, undoN: 0 };
+  const state = { text: '', plan: { items: [], skipped: [] }, shownKey: '', shownText: '', summary: '', notice: '', noticeWarn: false, busy: false, undoN: 0 };
   const listeners = new Set();
   const emit = () => listeners.forEach((fn) => fn());
   let cancelPending = null;
@@ -18,12 +18,14 @@ export function createBulkController({ api, today, schedule, confirm }) {
 
   async function refresh() {
     const mine = ++seq;
+    const text = state.text;
     try {
-      const { plan } = await loadAndPlan(api, state.text, today());
+      const { plan } = await loadAndPlan(api, text, today());
       if (mine !== seq) return;
       state.plan = plan;
       state.shownKey = planKey(plan);
-      state.summary = state.text.trim() ? summarize(plan) : '';
+      state.shownText = text;
+      state.summary = text.trim() ? summarize(plan) : '';
     } catch (e) {
       if (mine !== seq) return;
       setNotice(`Could not read SP: ${e && e.message ? e.message : e}`, true);
@@ -54,6 +56,12 @@ export function createBulkController({ api, today, schedule, confirm }) {
     async apply() {
       if (!this.canApply()) return;
       if (cancelPending) { cancelPending(); cancelPending = null; }
+      if (state.text !== state.shownText) { // clicked before the preview caught up with the typing
+        await refresh();
+        setNotice('The preview was still updating. Check it again.', true);
+        emit();
+        return;
+      }
       seq++; // a preview still loading must not overwrite what happens next
       state.busy = true;
       setNotice('');
@@ -63,6 +71,7 @@ export function createBulkController({ api, today, schedule, confirm }) {
         if (r.stale) {
           state.plan = r.plan;
           state.shownKey = planKey(r.plan);
+          state.shownText = state.text;
           state.summary = summarize(r.plan);
           setNotice('SP changed since the preview. Check it again.', true);
         } else if (r.empty) {
