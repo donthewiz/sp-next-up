@@ -122,3 +122,19 @@ test('assertAllowed refuses other fields and a set time', () => {
   assert.doesNotThrow(() => assertAllowed({ tagIds: ['x'], dueDay: '2026-01-01', dueWithTime: null, deadlineWithTime: null, projectId: 'p' }));
   assert.ok(buildChanges);
 });
+
+test('found in review: a Today id SP still keeps in tagIds is not reported as tags that did not take', async () => {
+  const api = world();
+  get(api, 'a').tagIds.push('TODAY'); // old data can still carry the virtual tag
+  const update = api.updateTask;
+  api.updateTask = async (id, changes, options) => {
+    await update(id, changes, options);
+    const t = get(api, id);
+    if (id === 'a' && !t.tagIds.includes('TODAY')) t.tagIds.push('TODAY');
+  };
+  const r = await applyFresh(api, { text: PASTE, today: TODAY, shownKey: await shown(api) });
+  assert.deepEqual(r.notTaken, []);
+  assert.equal(r.message, 'Changed 4 tasks and 2 steps.');
+  assert.deepEqual(api.log.find((c) => c.id === 'a').changes.tagIds, ['tA', 'tN', 'tB']);
+  writesStayInside(api, PLANNED, assert);
+});

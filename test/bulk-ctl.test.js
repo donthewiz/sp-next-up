@@ -103,3 +103,19 @@ test('chips read plainly', () => {
     'move: Household → Someday', 'already: +B',
   ]);
 });
+
+test('found in review: Apply clicked before the preview caught up re-previews and applies nothing', async () => {
+  const { ctl, flush, api } = setup();
+  await ctl.init();
+  ctl.setText('Project: School\nUntouched | A');
+  await flush();
+  assert.equal(ctl.canApply(), true);
+  ctl.setText(PASTE); // typed more; the debounce has not run yet
+  await ctl.apply();
+  assert.equal(api.log.length, 0);
+  assert.equal(ctl.state.notice, 'The preview was still updating. Check it again.');
+  assert.equal(ctl.state.noticeWarn, true);
+  assert.equal(ctl.state.summary, 'Will change 4 tasks and 2 steps.');
+  await ctl.apply(); // now the preview matches the text
+  assert.equal(ctl.state.notice, 'Changed 4 tasks and 2 steps.');
+});

@@ -65,7 +65,7 @@ function notTaken(item, task) {
   const a = item.after;
   if (!task) return Object.keys(FIELDS).filter((g) => FIELDS[g].some((f) => f in a));
   if (a.tagIds) {
-    const have = task.tagIds || [];
+    const have = (task.tagIds || []).filter((id) => id !== TODAY_TAG_ID);
     const want = a.tagIds;
     const ok = have.length === want.length && want.every((id) => have.includes(id));
     if (!ok) out.push('tags');
