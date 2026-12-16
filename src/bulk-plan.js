@@ -1,9 +1,7 @@
 // Match parsed lines to existing tasks and steps and plan the changes. Pure (plus `loadAndPlan`, which reads SP).
 import { parse } from './bulk-parse.js';
+import { norm, plural, TODAY_TAG_ID } from './util.js';
 
-const norm = (s) => String(s).trim().replace(/\s+/g, ' ').toLowerCase();
-const TODAY_TAG_ID = 'TODAY';
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const same = (a, b) => (a || null) === (b || null);
 
 // buildPlan({ lines, tasks, projects, tags }) ->

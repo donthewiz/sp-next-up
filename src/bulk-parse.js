@@ -1,10 +1,10 @@
 // Bulk update paste format. Pure: no DOM, no SP API. See README.md for the format.
 import { parseDateWord } from './dates.js';
+import { norm } from './util.js';
 
 const FENCE_RE = /^\s*```/;
 const PROJECT_RE = /^project\s*:(.*)$/i;
 const STEP_MARK_RE = /^(?:\d+\.|[-*])\s+/;
-const norm = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
 
 // "due 12/20" -> { day }, "deadline none" -> { day: null }; errors and warnings go on `line`.
 function dateChange(line, keyword, rest, today) {

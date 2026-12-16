@@ -1,11 +1,10 @@
 // Apply a plan: save the undo record, one updateTask per item, then check what SP kept.
 import { loadAndPlan, planKey } from './bulk-plan.js';
+import { plural, TODAY_TAG_ID } from './util.js';
 
 export const RECORD_KEY = 'last-update';
-const TODAY_TAG_ID = 'TODAY';
 const FIELDS = { tags: ['tagIds'], due: ['dueDay', 'dueWithTime'], deadline: ['deadlineDay', 'deadlineWithTime'], move: ['projectId'] };
 const ALLOWED = ['tagIds', 'dueDay', 'dueWithTime', 'deadlineDay', 'deadlineWithTime', 'projectId'];
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 // The last line of defence: nothing but the allowed fields goes to updateTask, and set-times only as null.
 export function assertAllowed(changes) {

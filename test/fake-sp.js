@@ -25,7 +25,7 @@ export function fakeSp({ projects = [], tags = [], existing = [], silentMoveFail
     async getAllTags() { return tags.map((x) => ({ ...x })); },
     async getTasks() { calls.getTasks++; return tasks.map((t) => ({ ...t, subTaskIds: [...t.subTaskIds], tagIds: [...t.tagIds] })); },
     async updateTask(id, changes, options) {
-      log.push({ id, changes: JSON.parse(JSON.stringify(changes)), options });
+      log.push({ id, changes: JSON.parse(JSON.stringify(changes)), options: JSON.parse(JSON.stringify(options || null)) });
       events.push({ fn: 'updateTask', id });
       if (state.failCall === log.length) throw new Error('boom');
       const t = byId(id);
