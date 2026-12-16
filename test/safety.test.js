@@ -77,6 +77,16 @@ test('manifest permissions are exactly the allowed seven; the code calls only th
   assert.deepEqual([...manifest.permissions].sort(), [...PERMISSIONS].sort());
   const called = new Set([...html.matchAll(/\bapi\.([A-Za-z]+)\s*\(/g)].map((m) => m[1]));
   for (const c of called) assert.ok(PERMISSIONS.includes(c), `calls api.${c}, not a permission`);
+  assert.deepEqual([...called].sort(), [...PERMISSIONS].sort(), 'every permission is used, none unused');
+});
+
+test('updateTask is called from two places only (apply and undo), each right after assertAllowed', () => {
+  const calls = html.match(/api\.updateTask\(/g) || [];
+  assert.equal(calls.length, 2);
+  for (const m of html.matchAll(/api\.updateTask\(/g)) {
+    assert.match(html.slice(Math.max(0, m.index - 60), m.index), /assertAllowed\(changes\);\s*await $/);
+  }
+  assert.equal((html.match(/isIgnoreShortSyntax: true/g) || []).length, 2);
 });
 
 test('manifest basics', () => {

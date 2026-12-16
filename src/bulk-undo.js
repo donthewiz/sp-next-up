@@ -1,8 +1,7 @@
 // Undo the last update, without clobbering anything changed since.
 import { loadRecord, saveRecord, clearRecord, assertAllowed } from './bulk-apply.js';
+import { plural, TODAY_TAG_ID } from './util.js';
 
-const TODAY_TAG_ID = 'TODAY';
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const sameDay = (a, b) => (a || null) === (b || null);
 
 // How many tasks and steps the last update changed (0 when there is nothing to undo).
