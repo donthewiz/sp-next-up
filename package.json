@@ -1,0 +1,13 @@
+{
+  "name": "next-up",
+  "version": "0.1.0",
+  "description": "Super Productivity plugin: paste lines to re-tag, re-date and move many existing tasks at once.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "donthewiz",
+  "scripts": {
+    "test": "node --test --test-reporter=./scripts/quiet-reporter.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

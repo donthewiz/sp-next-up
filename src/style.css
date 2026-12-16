@@ -1,0 +1,26 @@
+body { margin: 0; background: var(--bg); color: var(--text-color); font-family: var(--font-primary-stack, sans-serif); }
+.page { max-width: 900px; margin: 0 auto; padding: var(--s2, 16px); }
+.stack > * + * { margin-top: var(--s, 8px); }
+h1 { margin: 0 0 var(--s, 8px); font-size: var(--font-size-xl, 22px); }
+.paste-box { width: 100%; box-sizing: border-box; min-height: 220px; resize: vertical; font-family: var(--font-mono-stack, monospace); font-size: var(--font-size-md, 14px); line-height: 1.45; tab-size: 4; white-space: pre; overflow: auto; }
+.cheat { margin: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s, 8px); }
+.summary { font-weight: var(--font-weight-semibold, 600); margin: 0; }
+.warns { margin: 0; padding-left: var(--s3, 24px); color: var(--color-warning, #b26a00); }
+.item { padding: 2px 0; }
+.row-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sub { margin-left: var(--s3, 24px); }
+.mark { width: 1.2em; text-align: center; color: var(--text-color-muted); }
+.ttl.done { text-decoration: line-through; color: var(--text-color-muted); }
+.skipped .ttl { color: var(--text-color-muted); }
+.chip { font-size: var(--font-size-xs, 12px); padding: 1px 8px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--divider-color, #8885); color: var(--text-color-muted); }
+.chip.warn { color: var(--color-warning, #b26a00); border-color: currentColor; }
+.anyway { font-size: var(--font-size-xs, 12px); }
+.notes-btn { min-width: 0; padding: 0 4px; }
+.notes { margin: 4px 0 4px var(--s3, 24px); padding: 6px 8px; white-space: pre-wrap; background: var(--card-bg, transparent); border: 1px solid var(--divider-color, #8885); border-radius: var(--radius-xs, 4px); font-family: var(--font-mono-stack, monospace); font-size: var(--font-size-xs, 12px); }
+.task + .task { margin-top: var(--s, 8px); }
+[hidden] { display: none !important; }
+.proj-head { margin: var(--s2, 16px) 0 var(--s, 8px); font-size: var(--font-size-sm, 13px); font-weight: var(--font-weight-semibold, 600); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-color-muted); }
+.proj-head:first-child { margin-top: 0; }
+.under-warn { margin: 2px 0 2px var(--s3, 24px); font-size: var(--font-size-xs, 12px); color: var(--color-warning, #b26a00); }
+.dupe-choice { font-size: var(--font-size-xs, 12px); }

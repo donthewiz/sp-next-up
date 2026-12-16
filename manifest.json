@@ -1,0 +1,14 @@
+{
+  "name": "Next Up",
+  "id": "next-up",
+  "manifestVersion": 1,
+  "version": "0.1.0",
+  "minSupVersion": "20.0.0",
+  "description": "Paste lines to re-tag, re-date and move many existing tasks and steps at once, with a preview and undo.",
+  "author": "donthewiz",
+  "hooks": [],
+  "permissions": ["getAllProjects", "getAllTags", "getTasks", "updateTask", "showSnack", "persistDataSynced", "loadSyncedData"],
+  "iFrame": true,
+  "uiKit": true,
+  "dataSharing": []
+}
